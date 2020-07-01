@@ -50,7 +50,7 @@
 	<dependency>
 	    <groupId>org.quartz-scheduler</groupId>
 	    <artifactId>quartz</artifactId>
-	    <version>2.2.3</version>
+	    <version>2.3.2</version>
 	</dependency>
 	<dependency>
 	    <groupId>log4j</groupId>
@@ -191,7 +191,27 @@
             <configuration>
               <skipTests>true</skipTests>
             </configuration>
-          </plugin>		
+          </plugin>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
     </plugins>
   </build>
 </project>
